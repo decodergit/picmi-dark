@@ -143,6 +143,7 @@ cd build && ctest --output-on-failure
 aur/                   PKGBUILD и .SRCINFO для AUR, инструкция по публикации
 doc/index.docbook      руководство (upstream)
 doc/preview/           скриншоты форка
+aur/publish.sh         публикация пакета в AUR (git push по SSH)
 doc/upstream.diff      полный diff форка против upstream picmi 25.12.0
 doc/plan.json          журнал работ по форку
 test/gui/              регрессионный тест кликов мышью
@@ -177,6 +178,7 @@ Upstream: **Jakob Gruber** и участники KDE —
 [games/picmi](https://invent.kde.org/games/picmi). Полный список в
 [`AUTHORS`](AUTHORS).
 
-Код распространяется под **GPL-2.0-or-later**, как и оригинальный Picmi;
-тексты лицензий — в [`LICENSES/`](LICENSES/). В каждом файле сохранён
-исходный заголовок SPDX, поэтому авторство upstream видно и в самих файлах.
+Код распространяется под **GPL-2.0-or-later**, как и оригинальный Picmi:
+полный текст — в [`LICENSE`](LICENSE), тексты всех лицензий проекта — в
+[`LICENSES/`](LICENSES/). В каждом файле сохранён исходный заголовок SPDX,
+поэтому авторство upstream видно и в самих файлах.

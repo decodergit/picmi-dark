@@ -80,7 +80,12 @@
     {
       "id": 16,
       "description": "Сессия 6: авторство переведено на decodergit (PKGBUILD Maintainer, KAboutData в «О программе», AUTHORS), репозиторий перестроен как форк (исходники в корне, aur/, doc/, README с указанием upstream и лицензии), патч против upstream перегенерирован; пакет переименован в 25.12.0-4 с источником из GitHub Releases; публикация на GitHub",
-      "state": "in_progress"
+      "state": "done"
+    },
+    {
+      "id": 17,
+      "description": "Публикация: репозиторий https://github.com/decodergit/picmi-dark (public, темы, homepage, upstream-remote), тег v25.12.0-dark4 и релиз с исходником; пакет 25.12.0-4 собран из опубликованного URL; для AUR подготовлены PKGBUILD/.SRCINFO/publish.sh и инструкция (аккаунта нет)",
+      "state": "done"
     }
   ]
 }

@@ -58,6 +58,8 @@ build:   cmake extra-cmake-modules gettext kdoctools kconfig
 3. Приложить тарбол к релизу на GitHub и обновить в `PKGBUILD`:
    `source=()` (URL релиза) и `sha256sums=()` (`sha256sum` файла).
 4. `makepkg --printsrcinfo > .SRCINFO`
+5. `./publish.sh` — сам пересоберёт `.SRCINFO`, склонирует AUR-репозиторий,
+   закоммитит и запушит (нужны аккаунт и SSH-ключ из инструкции ниже).
 5. Приложить обновлённые `PKGBUILD` и `.SRCINFO` к AUR (ниже).
 
 ## Как опубликовать в AUR
@@ -81,7 +83,8 @@ build:   cmake extra-cmake-modules gettext kdoctools kconfig
      IdentityFile ~/.ssh/aur_ed25519
    ```
 
-3. Клонировать пустой репозиторий пакета, положить файлы, запушить:
+3. Запустить `./publish.sh` (он сделает шаги ниже сам) или сделать вручную —
+   клонировать пустой репозиторий пакета, положить файлы, запушить:
 
    ```bash
    git clone ssh://aur@aur.archlinux.org/picmi-dark.git
