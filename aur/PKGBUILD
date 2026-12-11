@@ -49,7 +49,7 @@ options=(!debug)
 #   makepkg --printsrcinfo > .SRCINFO
 # ---------------------------------------------------------------------------
 source=("https://github.com/decodergit/picmi-dark/releases/download/v$pkgver-dark$pkgrel/picmi-dark-$pkgver.tar.gz")
-sha256sums=('ef44b156e1ce9eb295a875b21bfb8e437b5606b0782656c5b0cb20b346f69c1d')
+sha256sums=('ee388d7874cfa21a76cd1f0b676d15fc2ade3405dc05a822fe748d810b86157f')
 
 build() {
   # CMAKE_PREFIX_PATH можно передать через окружение, если kdoctools
