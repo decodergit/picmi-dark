@@ -9,3 +9,4 @@
 # Временные файлы
 *.log
 .tmp/
+/aur/picmi-dark-*.tar.gz

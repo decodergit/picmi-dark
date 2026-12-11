@@ -55,12 +55,15 @@ source=("picmi-dark-$pkgver.tar.gz")
 sha256sums=('7bc7d025cb5b6ee4ff281fb95f18bcaa1264ea0cbf912ee3a1c02c5d806d7177')
 
 build() {
+  # CMAKE_PREFIX_PATH можно передать через окружение, если kdoctools
+  # установлен не в /usr (локальный префикс); в обычной системе не нужен.
   cmake -B build -S "$pkgname-$pkgver" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
     -DBUILD_TESTING=OFF \
-    -Wno-dev
+    ${CMAKE_PREFIX_PATH:+-DCMAKE_PREFIX_PATH="$CMAKE_PREFIX_PATH"} \
+    -Wno-author
   cmake --build build
 }
 
