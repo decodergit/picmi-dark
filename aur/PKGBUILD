@@ -1,0 +1,64 @@
+# Maintainer: picmi-dark fork <picmi-dark at example dot org>
+pkgname=picmi-dark
+pkgver=25.12.0
+pkgrel=1
+pkgdesc='Picmi - a nonogram puzzle game, with a dark wallpaper-free theme (fork of picmi)'
+arch=('x86_64' 'aarch64')
+url='https://invent.kde.org/games/picmi'
+license=('GPL-2.0-or-later')
+depends=(
+  'kf6-coreaddons'
+  'kf6-crash'
+  'kf6-dbusaddons'
+  'kf6-i18n'
+  'kf6-iconthemes'
+  'kf6-widgetsaddons'
+  'kf6-xmlgui'
+  'libkdegames'
+  'qt6-base'
+  'qt6-svg'
+)
+makedepends=(
+  'cmake'
+  'extra-cmake-modules'
+  'gettext'
+  'kdoctools'
+  'kf6-kconfig'
+)
+# The fork installs /usr/bin/picmi and /usr/share/picmi, exactly like the
+# stock package, so the two cannot be installed side by side.
+conflicts=('picmi')
+provides=('picmi')
+options=(!debug)
+
+# ---------------------------------------------------------------------------
+# Source
+#
+# The tarball is produced from the fork with
+#   git archive --format=tar.gz --prefix=picmi-dark-$pkgver/ \
+#       -o picmi-dark-$pkgver.tar.gz HEAD
+# and is shipped next to this PKGBUILD, so `makepkg -si` works offline.
+#
+# For a real AUR upload the source has to be reachable over the network; then
+# replace the two lines below with either
+#   source=("$pkgname::git+https://example.org/you/picmi-dark.git#tag=v$pkgver-dark1")
+#   sha256sums=('SKIP')
+# or a plain https URL to the tarball and its real checksum.
+# Remember to regenerate .SRCINFO afterwards: makepkg --printsrcinfo > .SRCINFO
+# ---------------------------------------------------------------------------
+source=("picmi-dark-$pkgver.tar.gz")
+sha256sums=('7bc7d025cb5b6ee4ff281fb95f18bcaa1264ea0cbf912ee3a1c02c5d806d7177')
+
+build() {
+  cmake -B build -S "$pkgname-$pkgver" \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DKDE_INSTALL_USE_QT_SYS_PATHS=ON \
+    -DBUILD_TESTING=OFF \
+    -Wno-dev
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

@@ -1,0 +1,71 @@
+{
+  "task": "Форк игры Picmi (KDE, нонограмма) для Linux: изменить только тему оформления — убрать фоновые обои, сделать приятную тёмную тему, собрать пакет для AUR.",
+  "session_note": "Сессия 3 (сендбокс пересоздан, работа восстановлена с нуля): форк picmi-dark собран из upstream v25.12.0; новая тёмная тема themes/picmi.svg (11 ресурсов, ноль растров); обои удалены из кода (BackgroundItem, loadBackground, кастомный фон в Renderer, настройки фона в Settings/SettingsWindow/.ui), плоская заливка вокруг доски во View; highlight поднят над клетками; светлые цвета баннера и подсказок; тёмная палитра-фолбэк с guard от перезатирания платформенной темой; имя Picmi Dark в desktop/appdata. Проверено: сборка cmake+make, установка в префикс, реальный запуск под Xvfb + скриншоты, контрасты, AUR-пакет собран целиком через makepkg (293 файла).",
+  "tasks": [
+    {
+      "id": 1,
+      "description": "Проверить, существует ли уже готовое (AUR picmi/picmi-dark, KDE Store, GitHub форки с тёмной темой)",
+      "state": "done"
+    },
+    {
+      "id": 2,
+      "description": "Получить исходники upstream picmi v25.12.0 в picmi-upstream",
+      "state": "done"
+    },
+    {
+      "id": 3,
+      "description": "Изучить механизм темы: themes/picmi.svg, ресурсы Renderer::Resource, generate_svgz в themes/CMakeLists.txt",
+      "state": "done"
+    },
+    {
+      "id": 4,
+      "description": "Создать форк picmi-dark (git-копия upstream, версия 25.12.0, имя Picmi Dark)",
+      "state": "done"
+    },
+    {
+      "id": 5,
+      "description": "Написать тёмную тему themes/picmi.svg: палитра, все 11 ресурсов, без встроенных растров",
+      "state": "done"
+    },
+    {
+      "id": 6,
+      "description": "Убрать обои: удалить BackgroundItem/loadBackground/кастомный фон из настроек, плоский цвет фона во View, читаемый цвет баннера",
+      "state": "done"
+    },
+    {
+      "id": 7,
+      "description": "Собрать форк (cmake+make, таймаут 120 с) и проверить, что тема конвертируется в svgz",
+      "state": "done"
+    },
+    {
+      "id": 8,
+      "description": "Установка в тестовый префикс + smoke-запуск на offscreen/Xvfb (таймаут 30 с)",
+      "state": "done"
+    },
+    {
+      "id": 9,
+      "description": "Визуальная проверка темы: рендер макета доски из элементов SVG в PNG, проверка контраста",
+      "state": "done"
+    },
+    {
+      "id": 10,
+      "description": "README.md форка: что изменено, сборка, установка; превью темы",
+      "state": "done"
+    },
+    {
+      "id": 11,
+      "description": "AUR-пакет: PKGBUILD (picmi-dark), .SRCINFO, install-скрипт при необходимости",
+      "state": "done"
+    },
+    {
+      "id": 12,
+      "description": "Валидация PKGBUILD (bash -n, сверка .SRCINFO с PKGBUILD)",
+      "state": "done"
+    },
+    {
+      "id": 13,
+      "description": "Собрать архив project-[дата].tar.gz и отдать на скачивание",
+      "state": "in_progress"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+    "id": "org.kde.picmi",
+    "branch": "master",
+    "runtime": "org.kde.Platform",
+    "runtime-version": "6.9",
+    "sdk": "org.kde.Sdk",
+    "command": "picmi",
+    "tags": ["nightly"],
+    "desktop-file-name-suffix": " (Nightly)",
+    "finish-args": ["--share=ipc", "--socket=fallback-x11", "--socket=wayland" ],
+    "cleanup": [
+        "*.a",
+        "*.la",
+        "/include",
+        "/lib/cmake",
+        "/lib/pkgconfig",
+        "/lib/*/cmake",
+        "/lib/*/pkgconfig",
+        "/man",
+        "/share/cmake",
+        "/share/man",
+        "/share/pkgconfig"
+    ],
+    "modules": [
+        {
+            "config-opts": [ "-DENABLE_TESTING=OFF" ],
+            "name": "libkdegames",
+            "buildsystem": "cmake-ninja",
+            "sources": [ { "type": "git", "url": "https://invent.kde.org/kde/libkdegames.git" } ],
+            "modules": [
+                {
+                    "config-opts": [ "-DENABLE_TESTING=OFF" ],
+                    "name": "openal",
+                    "buildsystem": "cmake-ninja",
+                    "sources": [
+                        {
+                            "type": "git",
+                            "url": "https://github.com/kcat/openal-soft.git",
+                            "tag": "1.23.1",
+                            "x-checker-data": {
+                                "type": "git",
+                                "tag-pattern": "^([\\d.]+)$"
+                            },
+                            "commit": "d3875f333fb6abe2f39d82caca329414871ae53b"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "picmi",
+            "buildsystem": "cmake-ninja",
+            "builddir": true,
+            "sources": [
+                { "type": "dir", "path": "." }
+            ]
+        }
+    ]
+}

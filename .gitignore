@@ -1,0 +1,11 @@
+# Каталог сборки
+/build/
+
+# Собранные пакеты и тарболы (воспроизводятся makepkg / git archive)
+/aur/*.pkg.tar.*
+/picmi-dark-*.tar.gz
+/project-*.tar.gz
+
+# Временные файлы
+*.log
+.tmp/
