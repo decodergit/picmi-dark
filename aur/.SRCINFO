@@ -1,7 +1,7 @@
 pkgbase = picmi-dark
 	pkgdesc = Picmi - a nonogram puzzle game, with a dark wallpaper-free theme (fork of picmi)
 	pkgver = 25.12.0
-	pkgrel = 2
+	pkgrel = 3
 	url = https://invent.kde.org/games/picmi
 	arch = x86_64
 	arch = aarch64
@@ -28,6 +28,6 @@ pkgbase = picmi-dark
 	conflicts = picmi
 	options = !debug
 	source = picmi-dark-25.12.0.tar.gz
-	sha256sums = 7bc7d025cb5b6ee4ff281fb95f18bcaa1264ea0cbf912ee3a1c02c5d806d7177
+	sha256sums = ef44b156e1ce9eb295a875b21bfb8e437b5606b0782656c5b0cb20b346f69c1d
 
 pkgname = picmi-dark

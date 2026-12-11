@@ -297,22 +297,24 @@ index 3f0b623..8056fb2 100644
  GenericName[ar]=لعبة منطقية
  GenericName[ast]=Xuegu de lóxica
 diff --git a/src/constants.h b/src/constants.h
-index d8a67c2..ad1a84a 100644
+index d8a67c2..1a22bc3 100644
 --- a/src/constants.h
 +++ b/src/constants.h
-@@ -7,7 +7,10 @@
+@@ -7,7 +7,12 @@
  #ifndef CONSTANTS_H
  #define CONSTANTS_H
  
 -const int ZVALUE_HIGHLIGHT = -3;
 +/* picmi-dark: the cursor highlight is drawn on top of the cells, so that it
-+   stays visible on filled cells too. Pixmap items are disabled and therefore
-+   never intercept mouse or key events, so this only changes the stacking. */
++   stays visible on filled cells too. Because it now sits above the cells, it
++   must stay transparent for the mouse: every decoration item refuses mouse
++   buttons explicitly (setEnabled(false) alone is not enough — see
++   PixmapItem's constructor), otherwise it eats the clicks of the cell below. */
 +const int ZVALUE_HIGHLIGHT = 8;
  const int ZVALUE_CELLFRAME = 0;
  const int ZVALUE_STREAKFRAME = 0;
  const int ZVALUE_DIVIDER = 3;
-@@ -16,4 +19,13 @@ const int ZVALUE_BANNER = 7;
+@@ -16,4 +21,13 @@ const int ZVALUE_BANNER = 7;
  const int ZVALUE_STREAKTEXT = 7;
  const int SECTION_SIZE = 5;
  
@@ -326,11 +328,38 @@ index d8a67c2..ad1a84a 100644
 +const char THEME_TEXT_COLOR[] = "#dfe6f5";
 +
  #endif // CONSTANTS_H
+diff --git a/src/gui/graphicsitems/cellitem.cpp b/src/gui/graphicsitems/cellitem.cpp
+index 98b1169..7b39f9b 100644
+--- a/src/gui/graphicsitems/cellitem.cpp
++++ b/src/gui/graphicsitems/cellitem.cpp
+@@ -135,7 +135,9 @@ void CellItem::reload(const QSize &size) {
+ OverviewCellItem::OverviewCellItem(int x, int y, QSharedPointer<Picmi> game, QGraphicsItem *parent) :
+     CellItem(x, y, game, parent)
+ {
++    /* picmi-dark: decoration only, see PixmapItem for the reason. */
+     setEnabled(false);
++    setAcceptedMouseButtons(Qt::NoButton);
+     reload(QSize());
+ }
+ 
 diff --git a/src/gui/graphicsitems/pixmapitem.cpp b/src/gui/graphicsitems/pixmapitem.cpp
-index d067f8e..bf8cd5f 100644
+index d067f8e..7f3713b 100644
 --- a/src/gui/graphicsitems/pixmapitem.cpp
 +++ b/src/gui/graphicsitems/pixmapitem.cpp
-@@ -22,21 +22,6 @@ void PixmapItem::reload(const QSize &size) {
+@@ -11,7 +11,12 @@
+ PixmapItem::PixmapItem(Renderer::Resource resource, int x, int y, QGraphicsItem *parent) :
+     QGraphicsPixmapItem(parent), ReloadableItem(x, y), m_resource(resource)
+ {
++    /* picmi-dark: decoration only. setEnabled(false) alone does not keep the
++       item out of the scene's mouse hit test, so a decoration raised above the
++       cells (the cursor highlight, in this fork) would swallow the presses
++       that belong to the cell below it. */
+     setEnabled(false);
++    setAcceptedMouseButtons(Qt::NoButton);
+     reload(QSize());
+ }
+ 
+@@ -22,21 +27,6 @@ void PixmapItem::reload(const QSize &size) {
      setPos(m_x * tilesize, m_y * tilesize);
  }
  
@@ -352,7 +381,7 @@ index d067f8e..bf8cd5f 100644
  StreakHBackgroundItem::StreakHBackgroundItem(Renderer::Resource resource, int y, QGraphicsItem *parent) :
      PixmapItem(resource, 0, y, parent)
  {
-@@ -67,5 +52,3 @@ void StreakVBackgroundItem::reload(const QSize &size) {
+@@ -67,5 +57,3 @@ void StreakVBackgroundItem::reload(const QSize &size) {
      setPixmap(Renderer::instance()->getPixmap(m_resource));
      setPos((m_x + 1) * tilesize, 0 - offset);
  }
@@ -387,11 +416,25 @@ index 9517a89..f9bf5be 100644
  class StreakHBackgroundItem : public PixmapItem
  {
  public:
+diff --git a/src/gui/graphicsitems/streakitem.cpp b/src/gui/graphicsitems/streakitem.cpp
+index 4570709..3492437 100644
+--- a/src/gui/graphicsitems/streakitem.cpp
++++ b/src/gui/graphicsitems/streakitem.cpp
+@@ -12,7 +12,9 @@
+ StreakItem::StreakItem(int x, int y, QSharedPointer<Picmi> game, QGraphicsItem *parent) :
+     QGraphicsTextItem(parent), ReloadableItem(x, y), m_game(game)
+ {
++    /* picmi-dark: decoration only, see PixmapItem for the reason. */
+     setEnabled(false);
++    setAcceptedMouseButtons(Qt::NoButton);
+     setZValue(ZVALUE_STREAKTEXT);
+     setFont(Renderer::instance()->getFont(Renderer::Regular));
+ 
 diff --git a/src/gui/graphicsitems/textbanneritem.cpp b/src/gui/graphicsitems/textbanneritem.cpp
-index d27ebb5..225c6bc 100644
+index d27ebb5..fd98c4e 100644
 --- a/src/gui/graphicsitems/textbanneritem.cpp
 +++ b/src/gui/graphicsitems/textbanneritem.cpp
-@@ -7,6 +7,7 @@
+@@ -7,15 +7,20 @@
  #include "textbanneritem.h"
  
  #include <KLocalizedString>
@@ -399,8 +442,12 @@ index d27ebb5..225c6bc 100644
  
  #include "src/constants.h"
  
-@@ -16,6 +17,8 @@ TextBannerItem::TextBannerItem(QGraphicsItem *parent) :
+ TextBannerItem::TextBannerItem(QGraphicsItem *parent) :
+     QGraphicsTextItem(parent), ReloadableItem(0, 0)
+ {
++    /* picmi-dark: decoration only, see PixmapItem for the reason. */
      setEnabled(false);
++    setAcceptedMouseButtons(Qt::NoButton);
      setFont(Renderer::instance()->getFont(Renderer::Large));
      setZValue(ZVALUE_BANNER);
 +    /* picmi-dark: the banner sits on the dark board, not on a wallpaper. */
@@ -877,6 +924,241 @@ index e425c1a..ef342f8 100644
  
      KAboutData::setApplicationData(about);
      QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("picmi")));
+diff --git a/test/CMakeLists.txt b/test/CMakeLists.txt
+index 8bf6ea9..0fe20f0 100644
+--- a/test/CMakeLists.txt
++++ b/test/CMakeLists.txt
+@@ -1 +1,2 @@
+ add_subdirectory(logic)
++add_subdirectory(gui)
+diff --git a/test/gui/CMakeLists.txt b/test/gui/CMakeLists.txt
+new file mode 100644
+index 0000000..c8769a2
+--- /dev/null
++++ b/test/gui/CMakeLists.txt
+@@ -0,0 +1,29 @@
++include_directories(
++    ${CMAKE_SOURCE_DIR}/src/gui
++    ${CMAKE_SOURCE_DIR}/src/logic
++    ${CMAKE_SOURCE_DIR}
++)
++
++add_executable(cellclick_test cellclick_test.cpp cellclick_test.h)
++add_dependencies(cellclick_test theme-picmi.svgz)
++add_test(NAME cellclick_test COMMAND cellclick_test)
++ecm_mark_as_test(cellclick_test)
++set_tests_properties(cellclick_test PROPERTIES
++    # Renderer looks for themes/picmi.svgz relative to the working directory,
++    # which is the directory the theme is generated into.
++    WORKING_DIRECTORY ${CMAKE_BINARY_DIR}
++    # No display is needed: the test sends mouse events through the viewport.
++    ENVIRONMENT "QT_QPA_PLATFORM=offscreen;XDG_CONFIG_HOME=${CMAKE_BINARY_DIR}/test-home/config;XDG_DATA_HOME=${CMAKE_BINARY_DIR}/test-home/data;XDG_CACHE_HOME=${CMAKE_BINARY_DIR}/test-home/cache"
++)
++
++target_link_libraries(cellclick_test
++    picmi_gui
++    picmi_logic
++    Qt6::Test
++    Qt6::Widgets
++    KF6::IconThemes
++    KF6::XmlGui
++    KDEGames6
++)
++
++# vim:set ts=4 sw=4 et:
+diff --git a/test/gui/cellclick_test.cpp b/test/gui/cellclick_test.cpp
+new file mode 100644
+index 0000000..ee6d039
+--- /dev/null
++++ b/test/gui/cellclick_test.cpp
+@@ -0,0 +1,133 @@
++/*
++    SPDX-FileCopyrightText: 2025 The Picmi Dark Authors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#include "cellclick_test.h"
++
++#include <QGraphicsItem>
++#include <QTest>
++#include <algorithm>
++
++#include "graphicsitems/cellitem.h"
++#include "scene.h"
++#include "view.h"
++#include "picmi.h"
++
++QTEST_MAIN(CellClickTest)
++
++void CellClickTest::init()
++{
++    m_game = QSharedPointer<Picmi>(new Picmi());
++    m_view = new View;
++    m_scene = m_view->createScene(m_game);
++    m_view->resize(900, 700);
++    m_view->show();
++    QVERIFY(QTest::qWaitForWindowExposed(m_view));
++
++    collectGrid();
++    QCOMPARE(m_xs.size(), m_game->width());
++    QCOMPARE(m_ys.size(), m_game->height());
++}
++
++void CellClickTest::cleanup()
++{
++    delete m_view;
++    m_view = nullptr;
++    m_scene.clear();
++    m_game.clear();
++}
++
++void CellClickTest::collectGrid()
++{
++    m_xs.clear();
++    m_ys.clear();
++
++    for (QGraphicsItem *item : m_scene->items()) {
++        if (!dynamic_cast<GameCellItem *>(item)) {
++            continue;
++        }
++        const QPointF center = item->sceneBoundingRect().center();
++        if (!m_xs.contains(center.x())) {
++            m_xs << center.x();
++        }
++        if (!m_ys.contains(center.y())) {
++            m_ys << center.y();
++        }
++    }
++
++    std::sort(m_xs.begin(), m_xs.end());
++    std::sort(m_ys.begin(), m_ys.end());
++}
++
++QPoint CellClickTest::cellPosition(int x, int y)
++{
++    return m_view->mapFromScene(QPointF(m_xs.at(x), m_ys.at(y)));
++}
++
++void CellClickTest::testClickOnHighlightedRow()
++{
++    /* On start the highlight marks row 0 and column 0: the row was the case
++       that used to swallow every press. */
++    const int columns = qMin(12, m_game->width());
++    for (int x = 0; x < columns; x++) {
++        const QPoint pos = cellPosition(x, 0);
++        QTest::mouseClick(m_view->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
++        QCOMPARE(int(m_game->stateAt(x, 0)), int(Board::Box));
++    }
++}
++
++void CellClickTest::testClickOnHighlightedColumn()
++{
++    const int rows = qMin(6, m_game->height());
++    for (int y = 0; y < rows; y++) {
++        const QPoint pos = cellPosition(0, y);
++        QTest::mouseClick(m_view->viewport(), Qt::LeftButton, Qt::NoModifier, pos);
++        QCOMPARE(int(m_game->stateAt(0, y)), int(Board::Box));
++    }
++}
++
++void CellClickTest::testClickTouchesSingleCell()
++{
++    QVector<int> before;
++    for (int y = 0; y < m_game->height(); y++) {
++        for (int x = 0; x < m_game->width(); x++) {
++            before << int(m_game->stateAt(x, y));
++        }
++    }
++
++    const int x = m_game->width() - 1;
++    const int y = m_game->height() - 1;
++    QTest::mouseClick(m_view->viewport(), Qt::LeftButton, Qt::NoModifier, cellPosition(x, y));
++
++    int changed = 0;
++    for (int cy = 0; cy < m_game->height(); cy++) {
++        for (int cx = 0; cx < m_game->width(); cx++) {
++            if (before[cy * m_game->width() + cx] != int(m_game->stateAt(cx, cy))) {
++                changed++;
++                QCOMPARE(cx, x);
++                QCOMPARE(cy, y);
++            }
++        }
++    }
++    QCOMPARE(changed, 1);
++}
++
++void CellClickTest::testClickAfterPressInSameRow()
++{
++    /* After a press the highlight moves to the pressed cell, so the next click
++       in the same row is again a click on a highlighted cell. */
++    const int y = m_game->height() / 2;
++    const int firstX = m_game->width() - 4;
++
++    QTest::mouseClick(m_view->viewport(), Qt::LeftButton, Qt::NoModifier, cellPosition(firstX, y));
++    QCOMPARE(int(m_game->stateAt(firstX, y)), int(Board::Box));
++
++    for (int x = firstX + 1; x < qMin(firstX + 4, m_game->width()); x++) {
++        QTest::mouseClick(m_view->viewport(), Qt::LeftButton, Qt::NoModifier, cellPosition(x, y));
++        QCOMPARE(int(m_game->stateAt(x, y)), int(Board::Box));
++    }
++}
++
++#include "moc_cellclick_test.cpp"
+diff --git a/test/gui/cellclick_test.h b/test/gui/cellclick_test.h
+new file mode 100644
+index 0000000..bf1e14d
+--- /dev/null
++++ b/test/gui/cellclick_test.h
+@@ -0,0 +1,48 @@
++/*
++    SPDX-FileCopyrightText: 2025 The Picmi Dark Authors
++
++    SPDX-License-Identifier: GPL-2.0-or-later
++*/
++
++#ifndef CELLCLICK_TEST_H
++#define CELLCLICK_TEST_H
++
++#include <QObject>
++#include <QSharedPointer>
++#include <QVector>
++
++class Scene;
++class View;
++class Picmi;
++
++class CellClickTest : public QObject
++{
++    Q_OBJECT
++
++private Q_SLOTS:
++    /* Runs before every test function: each test starts from a fresh board,
++       whose highlight marks row 0 and column 0. */
++    void init();
++    void cleanup();
++
++    /* The cursor highlight sits above the cells in this fork. A decoration that
++       accepts mouse buttons steals the press meant for the cell below it, so a
++       click on a highlighted cell used to be lost. */
++    void testClickOnHighlightedRow();
++    void testClickOnHighlightedColumn();
++    void testClickTouchesSingleCell();
++    void testClickAfterPressInSameRow();
++
++private:
++    QPoint cellPosition(int x, int y);
++    void collectGrid();
++
++private:
++    QSharedPointer<Picmi> m_game;
++    View *m_view = nullptr;
++    QSharedPointer<Scene> m_scene;
++    QVector<qreal> m_xs;
++    QVector<qreal> m_ys;
++};
++
++#endif // CELLCLICK_TEST_H
 diff --git a/themes/picmi.desktop b/themes/picmi.desktop
 index ab87dd8..ec823aa 100644
 --- a/themes/picmi.desktop

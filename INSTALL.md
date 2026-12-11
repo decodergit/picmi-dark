@@ -3,8 +3,8 @@
     picmi-dark/                       исходники форка (upstream picmi 25.12.0 + только оформление)
     picmi-dark-25.12.0.tar.gz         тот же исходник в виде тарбола — source для AUR
     picmi-dark-theme.patch            полный diff против upstream (git diff upstream..fork)
-    aur/PKGBUILD, aur/.SRCINFO        готовый AUR-пакет (pkgrel=2, зависимости под Arch)
-    aur/picmi-dark-25.12.0-2-x86_64.pkg.tar.zst  собранный пакет (поставить: sudo pacman -U ...)
+    aur/PKGBUILD, aur/.SRCINFO        готовый AUR-пакет (pkgrel=3, зависимости под Arch)
+    aur/picmi-dark-25.12.0-3-x86_64.pkg.tar.zst  собранный пакет (поставить: sudo pacman -U ...)
     doc/preview/*.png                 скриншоты запущенной игры
     plan.json                         план работы по пунктам
 
@@ -16,9 +16,12 @@
 
 Локально из готового пакета:
 
-    sudo pacman -U aur/picmi-dark-25.12.0-2-x86_64.pkg.tar.zst
+    sudo pacman -U aur/picmi-dark-25.12.0-3-x86_64.pkg.tar.zst
 
 Пакет конфликтует со стоковым picmi — pacman предложит его удалить.
+
+Если уже стоит picmi-dark 25.12.0-2: в нём клики по подсвеченным клеткам
+терялись, ставьте -3 (он же и заменит -2 при обновлении через pacman -U).
 
 Локально из исходников (нужны makedepends из PKGBUILD; kdoctools обязателен):
 
