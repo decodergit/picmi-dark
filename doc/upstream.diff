@@ -365,7 +365,7 @@ index 0000000..3b6070f
 +signature of Ty Coon, 1 April 1989 Ty Coon, President of Vice
 diff --git a/README.md b/README.md
 new file mode 100644
-index 0000000..3cb2da8
+index 0000000..c7fc1c8
 --- /dev/null
 +++ b/README.md
 @@ -0,0 +1,184 @@
@@ -410,7 +410,7 @@ index 0000000..3cb2da8
 +| `cross` (пустая) | крестик | `#79839a`, толщина 3 |
 +| `highlight` (курсор) | белый прямоугольник | `#8fb0ff` 14 % + обводка |
 +| `streak1/2` (подсказки) | светлые клетки в рамках | плоские панели `#262c39` / `#20252f` |
-+| `divider` (каждые 5 клеток) | линия | `#b9c6e0` 26 % |
++| `divider` (каждые 5 клеток) | линия | `#dfe6f5` 100 %, 2 px — контраст 11:1 |
 +| `overview_*` (миникарта) | чёрный/белый | индиго / `#2b313d` |
 +
 +Контраст проверен: номера подсказок `#dfe6f5` на панели — 11.2:1,
@@ -555,11 +555,11 @@ index 0000000..3cb2da8
 +поэтому авторство upstream видно и в самих файлах.
 diff --git a/doc/preview/window-dark.png b/doc/preview/window-dark.png
 new file mode 100644
-index 0000000..45fdce8
+index 0000000..62d48b6
 Binary files /dev/null and b/doc/preview/window-dark.png differ
 diff --git a/doc/preview/window-start.png b/doc/preview/window-start.png
 new file mode 100644
-index 0000000..d2894ea
+index 0000000..421a086
 Binary files /dev/null and b/doc/preview/window-start.png differ
 diff --git a/org.kde.picmi.appdata.xml b/org.kde.picmi.appdata.xml
 index 9e20803..1d18c9f 100644
@@ -1612,10 +1612,10 @@ diff --git a/themes/picmi.png b/themes/picmi.png
 index 4a67ce3..159a693 100644
 Binary files a/themes/picmi.png and b/themes/picmi.png differ
 diff --git a/themes/picmi.svg b/themes/picmi.svg
-index b0a0df0..af7a863 100644
+index b0a0df0..c346f10 100644
 --- a/themes/picmi.svg
 +++ b/themes/picmi.svg
-@@ -1,804 +1,132 @@
+@@ -1,804 +1,137 @@
  <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 -<!-- Created with Inkscape (http://www.inkscape.org/) -->
 +<!--
@@ -1703,13 +1703,15 @@ index b0a0df0..af7a863 100644
 +        file contains no embedded bitmap at all (the stock theme ships a
 +        1920x1200 photo as its background element);
 +      * dark palette: dark blue-grey surfaces, soft indigo filled cells,
-+        low-contrast grid lines, light clue numbers;
++        low-contrast grid lines, light clue numbers, bright block separators
++        (the 5x5 sections have to be readable at a glance);
 +      * clue strips are flat panels instead of framed light-grey cells.
 +
 +    Palette
 +      window / board surround   #171a21
 +      empty cell                #1f232d
 +      grid line                 #2c3341
++      block separator           #dfe6f5 (every SECTION_SIZE cells)
 +      clue strip (odd / even)   #262c39 / #20252f
 +      filled cell               #7b93dd -> #5a6fbe
 +      cross mark                #79839a
@@ -2526,10 +2528,13 @@ index b0a0df0..af7a863 100644
 +
 +  <!-- ===================================================================== -->
 +  <!-- divider: section line every SECTION_SIZE cells                         -->
++  <!-- Block separators must be readable at a glance, otherwise orientation   -->
++  <!-- on the board is lost. On this dark palette a bright line has far more  -->
++  <!-- contrast than a black one (black on #1f232d is ~1.3:1, this is ~11:1). -->
 +  <!-- ===================================================================== -->
 +  <g id="divider">
 +    <rect x="0" y="0" width="48" height="48" fill="none"/>
-+    <rect x="46.25" y="0" width="1.5" height="48" fill="#b9c6e0" fill-opacity="0.26"/>
++    <rect x="46" y="0" width="2" height="48" fill="#dfe6f5"/>
 +  </g>
 +
 +  <!-- ===================================================================== -->
