@@ -1,10 +1,11 @@
-# Maintainer: picmi-dark fork <picmi-dark at example dot org>
+# Maintainer: decodergit <decodermail@gmail.com>
+# Fork of KDE Picmi: https://invent.kde.org/games/picmi
 pkgname=picmi-dark
 pkgver=25.12.0
-pkgrel=3
-pkgdesc='Picmi - a nonogram puzzle game, with a dark wallpaper-free theme (fork of picmi)'
+pkgrel=4
+pkgdesc='Picmi - a nonogram puzzle game, with a dark wallpaper-free theme (fork of KDE Picmi)'
 arch=('x86_64' 'aarch64')
-url='https://invent.kde.org/games/picmi'
+url='https://github.com/decodergit/picmi-dark'
 license=('GPL-2.0-or-later')
 # Имена зависимостей — Arch/CachyOS: Frameworks 6 в репозиториях Arch
 # называются без префикса kf6- (префиксные kf6-* — это Debian/openSUSE).
@@ -39,19 +40,15 @@ options=(!debug)
 # ---------------------------------------------------------------------------
 # Source
 #
-# The tarball is produced from the fork with
+# The tarball is generated from the release tag of the fork:
 #   git archive --format=tar.gz --prefix=picmi-dark-$pkgver/ \
-#       -o picmi-dark-$pkgver.tar.gz HEAD
-# and is shipped next to this PKGBUILD, so `makepkg -si` works offline.
-#
-# For a real AUR upload the source has to be reachable over the network; then
-# replace the two lines below with either
-#   source=("$pkgname::git+https://example.org/you/picmi-dark.git#tag=v$pkgver-dark1")
-#   sha256sums=('SKIP')
-# or a plain https URL to the tarball and its real checksum.
-# Remember to regenerate .SRCINFO afterwards: makepkg --printsrcinfo > .SRCINFO
+#       -o picmi-dark-$pkgver.tar.gz HEAD -- . \
+#       ':(exclude)aur' ':(exclude)doc/plan.json' ':(exclude)doc/upstream.diff'
+# and attached to the GitHub release (AUR requires a network-reachable source).
+# After changing the tarball update sha256sums and run
+#   makepkg --printsrcinfo > .SRCINFO
 # ---------------------------------------------------------------------------
-source=("picmi-dark-$pkgver.tar.gz")
+source=("https://github.com/decodergit/picmi-dark/releases/download/v$pkgver-dark$pkgrel/picmi-dark-$pkgver.tar.gz")
 sha256sums=('ef44b156e1ce9eb295a875b21bfb8e437b5606b0782656c5b0cb20b346f69c1d')
 
 build() {

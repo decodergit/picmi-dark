@@ -1,12 +1,27 @@
-# Каталог сборки
-/build/
+# SPDX-License-Identifier: CC0-1.0
 
-# Собранные пакеты и тарболы (воспроизводятся makepkg / git archive)
+# --- от upstream (Picmi) ---
+.kdev4/
+/build*/
+*.kdev4
+CMakeLists.txt.user*
+.cmake/
+/.clang-format
+/compile_commands.json
+.clangd
+.cache
+.idea
+/cmake-build*
+
+# --- форк picmi-dark ---
+# Локальные каталоги сборки и рабочие файлы
+.tmp/
+
+# Собранные пакеты и тарболы — воспроизводятся makepkg и git archive
 /aur/*.pkg.tar.*
+/aur/pkg/
+/aur/src/
 /picmi-dark-*.tar.gz
 /project-*.tar.gz
-
-# Временные файлы
 *.log
-.tmp/
 /aur/picmi-dark-*.tar.gz

@@ -1,12 +1,20 @@
 # Picmi Dark
 
-Форк игры **Picmi** (нонограмма / японский кроссворд из KDE Games) для Linux,
-в котором изменено **только оформление**: убраны фоновые обои и сделана
-аккуратная тёмная тема. Логика игры, уровни, переводы и управление — как в
+Тёмный форк игры **Picmi** — нонограммы (японского кроссворда) из KDE Games.
+Изменено **только оформление**: убраны фоновые обои, сделана аккуратная тёмная
+тема доски. Логика игры, генератор уровней, переводы и управление — как в
 upstream, ничего не переписано.
 
-* upstream: `games/picmi`, версия **25.12.0** (KDE)
-* лицензия: **GPL-2.0-or-later** (как у upstream)
+*A fork of [KDE Picmi](https://invent.kde.org/games/picmi) with a dark,
+wallpaper-free theme. Game logic, levels and translations are upstream's.*
+
+| | |
+|---|---|
+| Автор форка | decodergit <decodermail@gmail.com> |
+| Исходный проект (upstream) | [games/picmi](https://invent.kde.org/games/picmi), версия **25.12.0** |
+| Лицензия | **GPL-2.0-or-later**, как у upstream |
+| Пакет | AUR `picmi-dark`, см. [`aur/`](aur/) |
+| Этот репозиторий | https://github.com/decodergit/picmi-dark |
 
 ![Общий вид](doc/preview/window-dark.png)
 
@@ -74,6 +82,26 @@ upstream, ничего не переписано.
   тёмной теме рабочего стола палитра **не трогается** — используется системная.
 * Имя приложения и `Name` в `.desktop`/appdata — «Picmi Dark».
 
+## Установка
+
+Из AUR (пакет `picmi-dark`):
+
+```bash
+yay -S picmi-dark        # или: paru -S picmi-dark
+```
+
+Пакет **конфликтует** с обычным `picmi` (оба ставят `/usr/bin/picmi` и
+`/usr/share/picmi`), но объявляет `provides=('picmi')`, поэтому зависимости,
+которым нужен picmi, остаются довольны.
+
+Локально из этого репозитория:
+
+```bash
+cd aur && makepkg -si
+```
+
+Подробности про пакет, зависимости и публикацию — в [`aur/README.md`](aur/README.md).
+
 ## Сборка из исходников
 
 Зависимости (Debian/Ubuntu):
@@ -86,7 +114,9 @@ sudo apt install cmake extra-cmake-modules gettext \
      libkf6xmlgui-dev libkf6iconthemes-dev libkdegames6-dev
 ```
 
-Arch: `base-devel cmake extra-cmake-modules kdoctools kf6-{coreaddons,crash,dbusaddons,i18n,widgetsaddons,xmlgui,iconthemes} libkdegames qt6-{base,svg}`.
+Arch: `base-devel cmake extra-cmake-modules kdoctools kcoreaddons kcrash
+kdbusaddons ki18n kwidgetsaddons kxmlgui kiconthemes kconfigwidgets
+libkdegames qt6-base qt6-svg`.
 
 ```bash
 cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
@@ -100,55 +130,22 @@ sudo cmake --install build
 XDG_DATA_DIRS="$PWD/build:$XDG_DATA_DIRS" ./build/bin/picmi
 ```
 
-## Установка пакетом из AUR
-
-Пакет называется `picmi-dark`; он собирается из форка и **конфликтует** с
-обычным `picmi` (оба ставят `/usr/bin/picmi` и `/usr/share/picmi`), но
-`provides=('picmi')`, поэтому зависимости, которым нужен picmi, останутся
-довольны.
+Тесты:
 
 ```bash
-cd aur
-makepkg -si
+cd build && ctest --output-on-failure
 ```
 
-Обычная установка из AUR (после публикации, см. ниже):
+## Структура репозитория
 
-```bash
-yay -S picmi-dark     # или: paru -S picmi-dark
 ```
-
-### Как выложить пакет в AUR
-
-В `aur/` лежит готовый `PKGBUILD` и `.SRCINFO`; исходник —
-`picmi-dark-25.12.0.tar.gz` (собирается командой `git archive`, см. ниже).
-AUR требует, чтобы `source=()` был доступен по сети, поэтому:
-
-1. Залейте форк в публичный git (GitHub/GitLab/Codeberg/собственный сервер).
-2. В `PKGBUILD` замените источник на git-вариант и обновите `.SRCINFO`:
-
-   ```bash
-   source=("$pkgname::git+https://example.org/you/picmi-dark.git#tag=v25.12.0-dark1")
-   sha256sums=('SKIP')
-   ```
-
-   либо оставьте тарбол, но положите его на публичный URL:
-
-   ```bash
-   source=("https://example.org/you/picmi-dark-$pkgver.tar.gz")
-   sha256sums=('<sha256 файла>')
-   ```
-
-3. `makepkg --printsrcinfo > .SRCINFO`
-4. `git clone ssh://aur@aur.archlinux.org/picmi-dark.git && cd picmi-dark`
-   (имя может быть занято — проверьте на aur.archlinux.org), скопируйте
-   `PKGBUILD` и `.SRCINFO`, затем `git add . && git commit -m "Initial import" && git push`.
-
-Пересобрать исходный тарбол после правок кода:
-
-```bash
-git archive --format=tar.gz --prefix=picmi-dark-25.12.0/ \
-    -o picmi-dark-25.12.0.tar.gz HEAD
+.                      исходники игры (дерево upstream + правки форка)
+aur/                   PKGBUILD и .SRCINFO для AUR, инструкция по публикации
+doc/index.docbook      руководство (upstream)
+doc/preview/           скриншоты форка
+doc/upstream.diff      полный diff форка против upstream picmi 25.12.0
+doc/plan.json          журнал работ по форку
+test/gui/              регрессионный тест кликов мышью
 ```
 
 ## Что осталось от upstream
@@ -163,7 +160,7 @@ git archive --format=tar.gz --prefix=picmi-dark-25.12.0/ \
 
 ## Проверено
 
-* сборка `cmake` + `make` без предупреждений и ошибок (Qt 6.8, KF 6.13, Debian trixie);
+* сборка `cmake` + `make` без предупреждений и ошибок;
 * установка в отдельный префикс, запуск под Xvfb, скриншоты в `doc/preview/`;
 * тема конвертируется сборкой в `picmi.svgz`, все 11 элементов находятся;
 * `PKGBUILD` проверен `bash -n`, `.SRCINFO` сверен с `PKGBUILD`;
@@ -172,8 +169,14 @@ git archive --format=tar.gz --prefix=picmi-dark-25.12.0/ \
   изменения, клик по соседней клетке после нажатия. Без правки декоративных
   элементов тест падает, с правкой — зелёный.
 
-## Лицензия
+## Авторы и лицензия
 
-GPL-2.0-or-later, как у оригинального Picmi. Авторы upstream — Jakob Gruber и
-участники KDE; изменения форка — под той же лицензией. Файлы сохраняют
-исходные заголовки SPDX.
+Форк: **decodergit** <decodermail@gmail.com>.
+
+Upstream: **Jakob Gruber** и участники KDE —
+[games/picmi](https://invent.kde.org/games/picmi). Полный список в
+[`AUTHORS`](AUTHORS).
+
+Код распространяется под **GPL-2.0-or-later**, как и оригинальный Picmi;
+тексты лицензий — в [`LICENSES/`](LICENSES/). В каждом файле сохранён
+исходный заголовок SPDX, поэтому авторство upstream видно и в самих файлах.

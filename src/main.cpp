@@ -134,16 +134,19 @@ int main(int argc, char *argv[])
     applyDarkPaletteIfNeeded();
     KLocalizedString::setApplicationDomain(QByteArrayLiteral("picmi"));
 
+    /* picmi-dark: this is a fork of Picmi. The fork maintainer is listed first,
+       upstream authorship is kept and credited, as the GPL requires. */
     KAboutData about(QStringLiteral("picmi"),
                       i18n("Picmi Dark"),
                       QStringLiteral(PICMI_VERSION_STRING),
-                      i18n("Picmi Dark - a nonogram puzzle game in a dark theme"),
+                      i18n("Picmi Dark - a nonogram puzzle game with a dark theme, a fork of Picmi"),
                       KAboutLicense::GPL_V2,
-                      i18n("(c) 2012 - 2015 The Picmi Authors"),
+                      i18n("(c) 2026 decodergit, (c) 2012 - 2015 The Picmi Authors"),
                       QString(),
-                      QStringLiteral("https://apps.kde.org/picmi"));
-    about.addAuthor(i18n("Jakob Gruber"), i18n("Picmi Author"), QStringLiteral("jakob.gruber@gmail.com"));
-    about.addCredit(i18n("The picmi-dark fork"), i18n("Dark theme, no wallpaper"), QString());
+                      QStringLiteral("https://github.com/decodergit/picmi-dark"));
+    about.addAuthor(QStringLiteral("decodergit"), i18n("Dark theme and fork maintenance"), QStringLiteral("decodermail@gmail.com"));
+    about.addAuthor(QStringLiteral("Jakob Gruber"), i18n("Original Picmi author"), QStringLiteral("jakob.gruber@gmail.com"));
+    about.addCredit(i18n("The KDE Community"), i18n("Upstream Picmi"), QStringLiteral("https://invent.kde.org/games/picmi"));
 
     KAboutData::setApplicationData(about);
     QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("picmi")));
