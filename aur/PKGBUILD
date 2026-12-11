@@ -2,7 +2,7 @@
 # Fork of KDE Picmi: https://invent.kde.org/games/picmi
 pkgname=picmi-dark
 pkgver=25.12.0
-pkgrel=4
+pkgrel=5
 pkgdesc='Picmi - a nonogram puzzle game, with a dark wallpaper-free theme (fork of KDE Picmi)'
 arch=('x86_64' 'aarch64')
 url='https://github.com/decodergit/picmi-dark'
@@ -49,7 +49,7 @@ options=(!debug)
 #   makepkg --printsrcinfo > .SRCINFO
 # ---------------------------------------------------------------------------
 source=("https://github.com/decodergit/picmi-dark/releases/download/v$pkgver-dark$pkgrel/picmi-dark-$pkgver.tar.gz")
-sha256sums=('ee388d7874cfa21a76cd1f0b676d15fc2ade3405dc05a822fe748d810b86157f')
+sha256sums=('3c592e14becf3ff71fa05a32787ecc2e07afcf18df788fa6d2e7e4cceffffb4b')
 
 build() {
   # CMAKE_PREFIX_PATH можно передать через окружение, если kdoctools
