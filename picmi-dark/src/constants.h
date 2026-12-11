@@ -8,8 +8,10 @@
 #define CONSTANTS_H
 
 /* picmi-dark: the cursor highlight is drawn on top of the cells, so that it
-   stays visible on filled cells too. Pixmap items are disabled and therefore
-   never intercept mouse or key events, so this only changes the stacking. */
+   stays visible on filled cells too. Because it now sits above the cells, it
+   must stay transparent for the mouse: every decoration item refuses mouse
+   buttons explicitly (setEnabled(false) alone is not enough — see
+   PixmapItem's constructor), otherwise it eats the clicks of the cell below. */
 const int ZVALUE_HIGHLIGHT = 8;
 const int ZVALUE_CELLFRAME = 0;
 const int ZVALUE_STREAKFRAME = 0;

@@ -135,7 +135,9 @@ void CellItem::reload(const QSize &size) {
 OverviewCellItem::OverviewCellItem(int x, int y, QSharedPointer<Picmi> game, QGraphicsItem *parent) :
     CellItem(x, y, game, parent)
 {
+    /* picmi-dark: decoration only, see PixmapItem for the reason. */
     setEnabled(false);
+    setAcceptedMouseButtons(Qt::NoButton);
     reload(QSize());
 }
 

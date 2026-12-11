@@ -12,7 +12,9 @@
 StreakItem::StreakItem(int x, int y, QSharedPointer<Picmi> game, QGraphicsItem *parent) :
     QGraphicsTextItem(parent), ReloadableItem(x, y), m_game(game)
 {
+    /* picmi-dark: decoration only, see PixmapItem for the reason. */
     setEnabled(false);
+    setAcceptedMouseButtons(Qt::NoButton);
     setZValue(ZVALUE_STREAKTEXT);
     setFont(Renderer::instance()->getFont(Renderer::Regular));
 

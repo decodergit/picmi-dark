@@ -11,7 +11,12 @@
 PixmapItem::PixmapItem(Renderer::Resource resource, int x, int y, QGraphicsItem *parent) :
     QGraphicsPixmapItem(parent), ReloadableItem(x, y), m_resource(resource)
 {
+    /* picmi-dark: decoration only. setEnabled(false) alone does not keep the
+       item out of the scene's mouse hit test, so a decoration raised above the
+       cells (the cursor highlight, in this fork) would swallow the presses
+       that belong to the cell below it. */
     setEnabled(false);
+    setAcceptedMouseButtons(Qt::NoButton);
     reload(QSize());
 }
 

@@ -14,7 +14,9 @@
 TextBannerItem::TextBannerItem(QGraphicsItem *parent) :
     QGraphicsTextItem(parent), ReloadableItem(0, 0)
 {
+    /* picmi-dark: decoration only, see PixmapItem for the reason. */
     setEnabled(false);
+    setAcceptedMouseButtons(Qt::NoButton);
     setFont(Renderer::instance()->getFont(Renderer::Large));
     setZValue(ZVALUE_BANNER);
     /* picmi-dark: the banner sits on the dark board, not on a wallpaper. */
